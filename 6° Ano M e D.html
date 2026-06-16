@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AULA DE MATEMÁTICA - MÚLTIPLOS E DIVISORES</title>
+    
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']]
+            },
+            startup: {
+                ready: () => {
+                    MathJax.startup.defaultReady();
+                    MathJax.startup.promise.then(() => {
+                        const primeiroSlide = document.querySelector('.slide.active');
+                        if (primeiroSlide) {
+                            MathJax.typesetPromise([primeiroSlide]);
+                        }
+                    });
+                }
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        /* 1. LAYOUT FIXO DA TELA DE PROJEÇÃO (1280x720) */
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+        }
+        
+        body {
+            background-color: #1a1a1a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Arial Black', Gadget, sans-serif;
+            user-select: none;
+        }
+
+        #presentation-container {
+            width: 1280px;
+            height: 720px;
+            background-color: #FFFF00; /* FUNDO TOTALMENTE AMARELO */
+            color: #000000; /* PRETO PURO */
+            position: relative;
+            border: 12px solid #000000;
+            display: flex;
+            overflow: hidden;
+        }
+
+        .slide {
+            min-width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 45px;
+            text-align: center;
+        }
+
+        .slide.active { 
+            display: flex; 
+        }
+
+        /* 2. TEXTO GIGANTE, CAIXA ALTA E NEGRITO EXTREMO */
+        .txt-titulo {
+            font-size: 45px !important;
+            font-weight: 900 !important;
+            text-transform: uppercase !important;
+            margin-bottom: 20px;
+            width: 100%;
+            line-height: 1.2;
+        }
+
+        .txt-comum {
+            font-size: 32px !important;
+            font-weight: 900 !important;
+            text-transform: uppercase !important;
+            line-height: 1.4;
+        }
+
+        /* 3. PROTEÇÃO CRÍTICA PARA O LATEX (MATHJAX) */
+        .math-block {
+            text-transform: none !important;
+            font-weight: normal !important;
+            font-size: 38px !important;
+            margin: 15px 0 !important;
+            display: block !important;
+            width: 100%;
+        }
+
+        .math-block mjx-container {
+            text-transform: none !important;
+            font-weight: normal !important;
+            font-size: inherit !important;
+            color: #000000 !important;
+        }
+
+        /* 4. MOLDURAS E CAIXAS DE DESTAQUE */
+        .box {
+            border: 8px solid #000000;
+            padding: 25px;
+            margin: 15px 0;
+            width: 98%;
+            background-color: #FFFF00;
+        }
+
+        .res-box {
+            background-color: #000000;
+            color: #FFFF00;
+            padding: 10px 35px;
+            display: inline-block;
+            margin-top: 15px;
+        }
+
+        .nav-info {
+            position: absolute;
+            bottom: 15px;
+            right: 20px;
+            font-size: 18px !important;
+            font-weight: 900 !important;
+            opacity: 0.6;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+<div id="presentation-container">
+    
+    <div class="slide active">
+        <div class="txt-titulo" style="font-size: 55px !important;">MATEMÁTICA</div>
+        <div class="box">
+            <div class="txt-titulo">MÚLTIPLOS E DIVISORES</div>
+            <div class="txt-comum">DE UM NÚMERO NATURAL</div>
+        </div>
+        <div class="txt-comum" style="margin-top: 30px;">CLIQUE OU TOQUE PARA AVANÇAR</div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">PARTE 1: MÚLTIPLOS</div>
+        <div class="box">
+            <div class="txt-comum">O MÚLTIPLO DE UM NÚMERO NATURAL É O PRODUTO DESSE NÚMERO POR OUTRO NÚMERO NATURAL QUALQUER.</div>
+        </div>
+        <div class="box">
+            <div class="txt-comum">A LISTA DE MÚLTIPLOS É INFINITA E SEMPRE COMEÇA PELO ZERO.</div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">MÚLTIPLOS - EXEMPLO 01</div>
+        <div class="box">
+            <div class="txt-comum">COMO ENCONTRAR OS MÚLTIPLOS DE 3?</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">MÚLTIPLOS - RESOLUÇÃO 01</div>
+        <div class="txt-comum">MULTIPLICAMOS O 3 POR 0, 1, 2, 3, 4, 5...</div>
+        <div class="box">
+            <div class="math-block">$$ M(3) = \{0, 3, 6, 9, 12, 15, 18, 21, \dots\} $$</div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">MÚLTIPLOS - EXEMPLO 02</div>
+        <div class="box">
+            <div class="txt-comum">COMO ENCONTRAR OS MÚLTIPLOS DE 5?</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">MÚLTIPLOS - RESOLUÇÃO 02</div>
+        <div class="box">
+            <div class="math-block">$$ M(5) = \{0, 5, 10, 15, 20, 25, 30, 35, \dots\} $$</div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">MÚLTIPLOS - EXEMPLO 03</div>
+        <div class="box">
+            <div class="txt-comum">COMO ENCONTRAR OS MÚLTIPLOS DE 7?</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">MÚLTIPLOS - RESOLUÇÃO 03</div>
+        <div class="box">
+            <div class="math-block">$$ M(7) = \{0, 7, 14, 21, 28, 35, 42, 49, \dots\} $$</div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">MÚLTIPLOS - EXEMPLO 04</div>
+        <div class="box">
+            <div class="txt-comum">COMO ENCONTRAR OS MÚLTIPLOS DE 10?</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">MÚLTIPLOS - RESOLUÇÃO 04</div>
+        <div class="box">
+            <div class="math-block">$$ M(10) = \{0, 10, 20, 30, 40, 50, 60, \dots\} $$</div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">MÚLTIPLOS - EXEMPLO 05</div>
+        <div class="box">
+            <div class="txt-comum">COMO ENCONTRAR OS MÚLTIPLOS DE 12?</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">MÚLTIPLOS - RESOLUÇÃO 05</div>
+        <div class="box">
+            <div class="math-block">$$ M(12) = \{0, 12, 24, 36, 48, 60, 72, \dots\} $$</div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">EXERCÍCIO 01</div>
+        <div class="box">
+            <div class="txt-comum">ESCREVA OS 6 PRIMEIROS MÚLTIPLOS DE 4.</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">RESOLUÇÃO 01</div>
+        <div class="box">
+            <div class="math-block">$$ 4 \cdot 0 = 0, \quad 4 \cdot 1 = 4, \quad 4 \cdot 2 = 8 $$</div>
+            <div class="math-block">$$ 4 \cdot 3 = 12, \quad 4 \cdot 4 = 16, \quad 4 \cdot 5 = 20 $$</div>
+            <div class="res-box"><span class="txt-comum">RESPOSTA: \{0, 4, 8, 12, 16, 20\}</span></div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">EXERCÍCIO 02</div>
+        <div class="box">
+            <div class="txt-comum">ESCREVA OS 5 PRIMEIROS MÚLTIPLOS DE 9.</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">RESOLUÇÃO 02</div>
+        <div class="box">
+            <div class="math-block">$$ 9 \cdot 0 = 0, \quad 9 \cdot 1 = 9, \quad 9 \cdot 2 = 18 $$</div>
+            <div class="math-block">$$ 9 \cdot 3 = 27, \quad 9 \cdot 4 = 36 $$</div>
+            <div class="res-box"><span class="txt-comum">RESPOSTA: \{0, 9, 18, 27, 36\}</span></div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">EXERCÍCIO 03</div>
+        <div class="box">
+            <div class="txt-comum">QUAIS SÃO OS MÚLTIPLOS DE 6 QUE ESTÃO ENTRE 10 E 40?</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">RESOLUÇÃO 03</div>
+        <div class="box">
+            <div class="math-block">$$ 6 \cdot 2 = 12, \quad 6 \cdot 3 = 18, \quad 6 \cdot 4 = 24 $$</div>
+            <div class="math-block">$$ 6 \cdot 5 = 30, \quad 6 \cdot 6 = 36 $$</div>
+            <div class="res-box"><span class="txt-comum">RESPOSTA: \{12, 18, 24, 30, 36\}</span></div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">EXERCÍCIO 04</div>
+        <div class="box">
+            <div class="txt-comum">O NÚMERO 45 É MÚLTIPLO DE 5? JUSTIFIQUE.</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">RESOLUÇÃO 04</div>
+        <div class="box">
+            <div class="math-block">$$ 45 \div 5 = 9 \quad \text{(RESTO ZERO)} $$</div>
+            <div class="math-block">$$ 5 \cdot 9 = 45 $$</div>
+            <div class="res-box"><span class="txt-comum">SIM, POIS A DIVISÃO É EXATA.</span></div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">EXERCÍCIO 05</div>
+        <div class="box">
+            <div class="txt-comum">O NÚMERO 32 É MÚLTIPLO DE 3? JUSTIFIQUE.</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">RESOLUÇÃO 05</div>
+        <div class="box">
+            <div class="math-block">$$ 32 \div 3 = 10 \quad \text{(RESTO 2)} $$</div>
+            <div class="txt-comum">NÃO EXISTE NÚMERO NATURAL QUE MULTIPLICADO POR 3 RESULTE EM 32.</div>
+            <div class="res-box"><span class="txt-comum">NÃO, POIS A DIVISÃO DEIXA RESTO.</span></div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">EXERCÍCIO 06</div>
+        <div class="box">
+            <div class="txt-comum">DETERMINE O MAIOR MÚLTIPLO DE 8 QUE SEJA MENOR QUE 50.</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">RESOLUÇÃO 06</div>
+        <div class="box">
+            <div class="math-block">$$ 8 \cdot 5 = 40, \quad 8 \cdot 6 = 48, \quad 8 \cdot 7 = 56 $$</div>
+            <div class="res-box"><span class="txt-comum">RESPOSTA: 48</span></div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">EXERCÍCIO 07</div>
+        <div class="box">
+            <div class="txt-comum">ESCREVA OS MÚLTIPLOS DE 15 MENORES QUE 80.</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">RESOLUÇÃO 07</div>
+        <div class="box">
+            <div class="math-block">$$ 15 \cdot 0 = 0, \quad 15 \cdot 1 = 15, \quad 15 \cdot 2 = 30 $$</div>
+            <div class="math-block">$$ 15 \cdot 3 = 45, \quad 15 \cdot 4 = 60, \quad 15 \cdot 5 = 75 $$</div>
+            <div class="res-box"><span class="txt-comum">RESPOSTA: \{0, 15, 30, 45, 60, 75\}</span></div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">EXERCÍCIO 08</div>
+        <div class="box">
+            <div class="txt-comum">VERIFIQUE SE 120 É MÚLTIPLO DE 12 E DE 10 AO MESMO TEMPO.</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">RESOLUÇÃO 08</div>
+        <div class="box">
+            <div class="math-block">$$ 120 \div 12 = 10 \quad \text{(RESTO 0)} $$</div>
+            <div class="math-block">$$ 120 \div 10 = 12 \quad \text{(RESTO 0)} $$</div>
+            <div class="res-box"><span class="txt-comum">SIM, É MÚLTIPLO DE AMBOS.</span></div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">EXERCÍCIO 09</div>
+        <div class="box">
+            <div class="txt-comum">QUAL É O ÚNICO NÚMERO QUE É MÚLTIPLO DE TODOS OS NÚMEROS NATURAIS?</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">RESOLUÇÃO 09</div>
+        <div class="box">
+            <div class="txt-comum">QUALQUER NÚMERO NATURAL MULTIPLICADO POR ZERO É IGUAL A ZERO.</div>
+            <div class="math-block">$$ n \cdot 0 = 0 $$</div>
+            <div class="res-box"><span class="txt-comum">RESPOSTA: O NÚMERO ZERO (0)</span></div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">EXERCÍCIO 10</div>
+        <div class="box">
+            <div class="txt-comum">ESCREVA OS 4 PRIMEIROS MÚLTIPLOS ÍMPARES DE 7.</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">RESOLUÇÃO 10</div>
+        <div class="box">
+            <div class="math-block">$$ 7 \cdot 1 = 7, \quad 7 \cdot 3 = 21 $$</div>
+            <div class="math-block">$$ 7 \cdot 5 = 35, \quad 7 \cdot 7 = 49 $$</div>
+            <div class="res-box"><span class="txt-comum">RESPOSTA: \{7, 21, 35, 49\}</span></div>
+        </div>
+    </div>
+
+
+    <div class="slide">
+        <div class="txt-titulo">PARTE 2: DIVISORES</div>
+        <div class="box">
+            <div class="txt-comum">UM NÚMERO É DIVISOR DE OUTRO QUANDO A DIVISÃO DO SEGUNDO PELO PRIMEIRO É EXATA (RESTO ZERO).</div>
+        </div>
+        <div class="box">
+            <div class="txt-comum">O CONJUNTO DE DIVISORES É FINITO, COMEÇA SEMPRE NO 1 E TERMINA NO PRÓPRIO NÚMERO.</div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">DIVISORES - EXEMPLO 01</div>
+        <div class="box">
+            <div class="txt-comum">QUAIS SÃO OS DIVISORES DE 12?</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">DIVISORES - RESOLUÇÃO 01</div>
+        <div class="box">
+            <div class="math-block">$$ D(12) = \{1, 2, 3, 4, 6, 12\} $$</div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">DIVISORES - EXEMPLO 02</div>
+        <div class="box">
+            <div class="txt-comum">QUAIS SÃO OS DIVISORES DE 20?</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">DIVISORES - RESOLUÇÃO 02</div>
+        <div class="box">
+            <div class="math-block">$$ D(20) = \{1, 2, 4, 5, 10, 20\} $$</div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">DIVISORES - EXEMPLO 03</div>
+        <div class="box">
+            <div class="txt-comum">QUAIS SÃO OS DIVISORES DE 36?</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">DIVISORES - RESOLUÇÃO 03</div>
+        <div class="box">
+            <div class="math-block">$$ D(36) = \{1, 2, 3, 4, 6, 9, 12, 18, 36\} $$</div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">DIVISORES - EXEMPLO 04</div>
+        <div class="box">
+            <div class="txt-comum">QUAIS SÃO OS DIVISORES DE 15?</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">DIVISORES - RESOLUÇÃO 04</div>
+        <div class="box">
+            <div class="math-block">$$ D(15) = \{1, 3, 5, 15\} $$</div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">DIVISORES - EXEMPLO 05</div>
+        <div class="box">
+            <div class="txt-comum">QUAIS SÃO OS DIVISORES DE 24?</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">DIVISORES - RESOLUÇÃO 05</div>
+        <div class="box">
+            <div class="math-block">$$ D(24) = \{1, 2, 3, 4, 6, 8, 12, 24\} $$</div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">EXERCÍCIO 11</div>
+        <div class="box">
+            <div class="txt-comum">ESCREVA TODOS OS DIVISORES DE 10.</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">RESOLUÇÃO 11</div>
+        <div class="box">
+            <div class="math-block">$$ 10 \div 1 = 10, \quad 10 \div 2 = 5 $$</div>
+            <div class="math-block">$$ 10 \div 5 = 2, \quad 10 \div 10 = 1 $$</div>
+            <div class="res-box"><span class="txt-comum">RESPOSTA: \{1, 2, 5, 10\}</span></div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">EXERCÍCIO 12</div>
+        <div class="box">
+            <div class="txt-comum">ESCREVA TODOS OS DIVISORES DE 18.</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">RESOLUÇÃO 12</div>
+        <div class="box">
+            <div class="math-block">$$ 18 \div \{1, 2, 3, 6, 9, 18\} \text{ SÃO EXATAS} $$</div>
+            <div class="res-box"><span class="txt-comum">RESPOSTA: \{1, 2, 3, 6, 9, 18\}</span></div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">EXERCÍCIO 13</div>
+        <div class="box">
+            <div class="txt-comum">O NÚMERO 7 É DIVISOR DE 42? JUSTIFIQUE.</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">RESOLUÇÃO 13</div>
+        <div class="box">
+            <div class="math-block">$$ 42 \div 7 = 6 \quad \text{(RESTO ZERO)} $$</div>
+            <div class="res-box"><span class="txt-comum">SIM, POIS A DIVISÃO É EXATA.</span></div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">EXERCÍCIO 14</div>
+        <div class="box">
+            <div class="txt-comum">O NÚMERO 8 É DIVISOR DE 50? JUSTIFIQUE.</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">RESOLUÇÃO 14</div>
+        <div class="box">
+            <div class="math-block">$$ 50 \div 8 = 6 \quad \text{(RESTO 2)} $$</div>
+            <div class="res-box"><span class="txt-comum">NÃO, POIS A DIVISÃO NÃO É EXATA.</span></div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">EXERCÍCIO 15</div>
+        <div class="box">
+            <div class="txt-comum">QUAIS SÃO OS DIVISORES DE 30?</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">RESOLUÇÃO 15</div>
+        <div class="box">
+            <div class="math-block">$$ D(30) = \{1, 2, 3, 5, 6, 10, 15, 30\} $$</div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">EXERCÍCIO 16</div>
+        <div class="box">
+            <div class="txt-comum">DETERMINE OS DIVISORES PARES DE 16.</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">RESOLUÇÃO 16</div>
+        <div class="box">
+            <div class="math-block">$$ D(16) = \{1, 2, 4, 8, 16\} $$</div>
+            <div class="res-box"><span class="txt-comum">RESPOSTA PARES: \{2, 4, 8, 16\}</span></div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">EXERCÍCIO 17</div>
+        <div class="box">
+            <div class="txt-comum">QUAL É O MAIOR DIVISOR DE 45 (SEM CONTAR ELE MESMO)?</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">RESOLUÇÃO 17</div>
+        <div class="box">
+            <div class="math-block">$$ D(45) = \{1, 3, 5, 9, \mathbf{15}, 45\} $$</div>
+            <div class="res-box"><span class="txt-comum">RESPOSTA: 15</span></div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">EXERCÍCIO 18</div>
+        <div class="box">
+            <div class="txt-comum">ESCREVA OS DIVISORES DE 11. O QUE ESSE NÚMERO TEM DE ESPECIAL?</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">RESOLUÇÃO 18</div>
+        <div class="box">
+            <div class="math-block">$$ D(11) = \{1, 11\} $$</div>
+            <div class="res-box"><span class="txt-comum">NÚMERO PRIMO (APENAS 2 DIVISORES)</span></div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">EXERCÍCIO 19</div>
+        <div class="box">
+            <div class="txt-comum">O NÚMERO 1 É DIVISOR DE QUAIS NÚMEROS NATURAIS?</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">RESOLUÇÃO 19</div>
+        <div class="box">
+            <div class="txt-comum">QUALQUER NÚMERO DIVIDIDO POR 1 DA ELE MESMO SEM RESTO.</div>
+            <div class="res-box"><span class="txt-comum">DE TODOS OS NÚMEROS NATURAIS.</span></div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">EXERCÍCIO 20</div>
+        <div class="box">
+            <div class="txt-comum">VERIFIQUE SE 6 É DIVISOR DE 24 E DE 36 AO MESMO TEMPO.</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">RESOLUÇÃO 20</div>
+        <div class="box">
+            <div class="math-block">$$ 24 \div 6 = 4 \quad \text{(EXATA)} \quad \text{E} \quad 36 \div 6 = 6 \quad \text{(EXATA)} $$</div>
+            <div class="res-box"><span class="txt-comum">SIM, É DIVISOR DE AMBOS.</span></div>
+        </div>
+    </div>
+
+
+    <div class="slide">
+        <div class="txt-titulo">PARTE 3: DIVISORES COMUNS E MDC</div>
+        <div class="box">
+            <div class="txt-comum">AO COMPARARMOS OS DIVISORES DE DOIS NÚMEROS, ENCONTRAMOS NÚMEROS QUE SE REPETEM (DIVISORES COMUNS).</div>
+        </div>
+        <div class="box">
+            <div class="txt-comum">O MAIOR DESSES NÚMEROS REPETIDOS É O MÁXIMO DIVISOR COMUM (MDC).</div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">MDC - EXEMPLO 01</div>
+        <div class="box">
+            <div class="txt-comum">DETERMINE O MDC(12, 18).</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">MDC - RESOLUÇÃO 01</div>
+        <div class="box">
+            <div class="math-block">$$ D(12) = \{1, 2, 3, 4, \mathbf{6}, 12\} $$</div>
+            <div class="math-block">$$ D(18) = \{1, 2, 3, \mathbf{6}, 9, 18\} $$</div>
+            <div class="res-box"><span class="txt-comum">MDC(12, 18) = 6</span></div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">MDC - EXEMPLO 02</div>
+        <div class="box">
+            <div class="txt-comum">DETERMINE O MDC(20, 30).</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">MDC - RESOLUÇÃO 02</div>
+        <div class="box">
+            <div class="math-block">$$ \text{COMUNS: } \{1, 2, 5, \mathbf{10}\} $$</div>
+            <div class="res-box"><span class="txt-comum">MDC(20, 30) = 10</span></div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">MDC - EXEMPLO 03</div>
+        <div class="box">
+            <div class="txt-comum">DETERMINE O MDC(8, 12).</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">MDC - RESOLUÇÃO 03</div>
+        <div class="box">
+            <div class="math-block">$$ \text{COMUNS: } \{1, 2, \mathbf{4}\} $$</div>
+            <div class="res-box"><span class="txt-comum">MDC(8, 12) = 4</span></div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">MDC - EXEMPLO 04</div>
+        <div class="box">
+            <div class="txt-comum">DETERMINE O MDC(15, 25).</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">MDC - RESOLUÇÃO 04</div>
+        <div class="box">
+            <div class="math-block">$$ \text{COMUNS: } \{1, \mathbf{5}\} $$</div>
+            <div class="res-box"><span class="txt-comum">MDC(15, 25) = 5</span></div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">MDC - EXEMPLO 05</div>
+        <div class="box">
+            <div class="txt-comum">DETERMINE O MDC(24, 36).</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">MDC - RESOLUÇÃO 05</div>
+        <div class="box">
+            <div class="math-block">$$ \text{COMUNS: } \{1, 2, 3, 4, 6, \mathbf{12}\} $$</div>
+            <div class="res-box"><span class="txt-comum">MDC(24, 36) = 12</span></div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">EXERCÍCIO 21</div>
+        <div class="box">
+            <div class="txt-comum">ENCONTRE OS DIVISORES COMUNS E O MDC DE 6 E 9.</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">RESOLUÇÃO 21</div>
+        <div class="box">
+            <div class="math-block">$$ D(6) = \{1, 2, \mathbf{3}, 6\} \quad D(9) = \{1, \mathbf{3}, 9\} $$</div>
+            <div class="res-box"><span class="txt-comum">DIVISORES COMUNS = \{1, 3\} | MDC = 3</span></div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">EXERCÍCIO 22</div>
+        <div class="box">
+            <div class="txt-comum">ENCONTRE OS DIVISORES COMUNS E O MDC DE 10 E 15.</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">RESOLUÇÃO 22</div>
+        <div class="box">
+            <div class="math-block">$$ D(10) = \{1, 2, \mathbf{5}, 10\} \quad D(15) = \{1, 3, \mathbf{5}, 15\} $$</div>
+            <div class="res-box"><span class="txt-comum">DIVISORES COMUNS = \{1, 5\} | MDC = 5</span></div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">EXERCÍCIO 23</div>
+        <div class="box">
+            <div class="txt-comum">DETERMINE O MDC(14, 21).</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">RESOLUÇÃO 23</div>
+        <div class="box">
+            <div class="math-block">$$ D(14) = \{1, 2, \mathbf{7}, 14\} \quad D(21) = \{1, 3, \mathbf{7}, 21\} $$</div>
+            <div class="res-box"><span class="txt-comum">MDC(14, 21) = 7</span></div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">EXERCÍCIO 24</div>
+        <div class="box">
+            <div class="txt-comum">DETERMINE O MDC(16, 24).</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">RESOLUÇÃO 24</div>
+        <div class="box">
+            <div class="math-block">$$ D(16) = \{1, 2, 4, \mathbf{8}, 16\} $$</div>
+            <div class="math-block">$$ D(24) = \{1, 2, 3, 4, 6, \mathbf{8}, 12, 24\} $$</div>
+            <div class="res-box"><span class="txt-comum">MDC(16, 24) = 8</span></div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">EXERCÍCIO 25</div>
+        <div class="box">
+            <div class="txt-comum">DETERMINE O MDC(9, 12).</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">RESOLUÇÃO 25</div>
+        <div class="box">
+            <div class="math-block">$$ D(9) = \{1, \mathbf{3}, 9\} \quad D(12) = \{1, 2, \mathbf{3}, 4, 6, 12\} $$</div>
+            <div class="res-box"><span class="txt-comum">MDC(9, 12) = 3</span></div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">EXERCÍCIO 26</div>
+        <div class="box">
+            <div class="txt-comum">QUAIS SÃO OS DIVISORES COMUNS ENTRE 20 E 25? QUAL É O MDC?</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">RESOLUÇÃO 26</div>
+        <div class="box">
+            <div class="math-block">$$ D(20) = \{1, 2, 4, \mathbf{5}, 10, 20\} \quad D(25) = \{1, \mathbf{5}, 25\} $$</div>
+            <div class="res-box"><span class="txt-comum">COMUNS = \{1, 5\} | MDC = 5</span></div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">EXERCÍCIO 27</div>
+        <div class="box">
+            <div class="txt-comum">DETERMINE O MDC(30, 40).</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">RESOLUÇÃO 27</div>
+        <div class="box">
+            <div class="math-block">$$ D(30) = \{1, 2, 3, 5, 6, \mathbf{10}, 15, 30\} $$</div>
+            <div class="math-block">$$ D(40) = \{1, 2, 4, 5, 8, \mathbf{10}, 20, 40\} $$</div>
+            <div class="res-box"><span class="txt-comum">MDC(30, 40) = 10</span></div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">EXERCÍCIO 28</div>
+        <div class="box">
+            <div class="txt-comum">DETERMINE O MDC(7, 11).</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">RESOLUÇÃO 28</div>
+        <div class="box">
+            <div class="math-block">$$ D(7) = \{\mathbf{1}, 7\} \quad D(11) = \{\mathbf{1}, 11\} $$</div>
+            <div class="txt-comum">O ÚNICO DIVISOR COMUM É O NÚMERO 1.</div>
+            <div class="res-box"><span class="txt-comum">PRIMOS ENTRE SI (MDC = 1)</span></div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">EXERCÍCIO 29</div>
+        <div class="box">
+            <div class="txt-comum">CALCULE O MDC(18, 27).</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">RESOLUÇÃO 29</div>
+        <div class="box">
+            <div class="math-block">$$ D(18) = \{1, 2, 3, 6, \mathbf{9}, 18\} \quad D(27) = \{1, 3, \mathbf{9}, 27\} $$</div>
+            <div class="res-box"><span class="txt-comum">MDC(18, 27) = 9</span></div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">EXERCÍCIO 30</div>
+        <div class="box">
+            <div class="txt-comum">CALCULE O MDC(12, 16).</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">RESOLUÇÃO 30</div>
+        <div class="box">
+            <div class="math-block">$$ D(12) = \{1, 2, 3, \mathbf{4}, 6, 12\} \quad D(16) = \{1, 2, \mathbf{4}, 8, 16\} $$</div>
+            <div class="res-box"><span class="txt-comum">MDC(12, 16) = 4</span></div>
+        </div>
+    </div>
+
+
+    <div class="slide">
+        <div class="txt-titulo">PARTE 4: MÚLTIPLOS COMUNS E MMC</div>
+        <div class="box">
+            <div class="txt-comum">AO COMPARARMOS A LISTA DE MÚLTIPLOS (EXCLUINDO O ZERO) DE DOIS NÚMEROS, NOTAMOS QUE ELES SE ENCONTRAM EM VÁRIOS PONTOS.</div>
+        </div>
+        <div class="box">
+            <div class="txt-comum">O MENOR DESSES PONTOS DE ENCONTRO É O MÍNIMO MÚLTIPLO COMUM (MMC).</div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">MMC - EXEMPLO 01</div>
+        <div class="box">
+            <div class="txt-comum">DETERMINE O MMC(4, 6).</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">MMC - RESOLUÇÃO 01</div>
+        <div class="box">
+            <div class="math-block">$$ M(4) = \{0, 4, 8, \mathbf{12}, 16, 20, \dots\} $$</div>
+            <div class="math-block">$$ M(6) = \{0, 6, \mathbf{12}, 18, 24, 30, \dots\} $$</div>
+            <div class="res-box"><span class="txt-comum">MMC(4, 6) = 12</span></div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">MMC - EXEMPLO 02</div>
+        <div class="box">
+            <div class="txt-comum">DETERMINE O MMC(3, 5).</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">MMC - RESOLUÇÃO 02</div>
+        <div class="box">
+            <div class="math-block">$$ \text{MÚLTIPLOS COMUNS (SEM 0): } \{\mathbf{15}, 30, 45, \dots\} $$</div>
+            <div class="res-box"><span class="txt-comum">MMC(3, 5) = 15</span></div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">MMC - EXEMPLO 03</div>
+        <div class="box">
+            <div class="txt-comum">DETERMINE O MMC(8, 10).</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">MMC - RESOLUÇÃO 03</div>
+        <div class="box">
+            <div class="math-block">$$ \text{MÚLTIPLOS COMUNS (SEM 0): } \{\mathbf{40}, 80, \dots\} $$</div>
+            <div class="res-box"><span class="txt-comum">MMC(8, 10) = 40</span></div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">MMC - EXEMPLO 04</div>
+        <div class="box">
+            <div class="txt-comum">DETERMINE O MMC(6, 9).</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">MMC - RESOLUÇÃO 04</div>
+        <div class="box">
+            <div class="math-block">$$ \text{MÚLTIPLOS COMUNS (SEM 0): } \{\mathbf{18}, 36, 54, \dots\} $$</div>
+            <div class="res-box"><span class="txt-comum">MMC(6, 9) = 18</span></div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">MMC - EXEMPLO 05</div>
+        <div class="box">
+            <div class="txt-comum">DETERMINE O MMC(12, 15).</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">MMC - RESOLUÇÃO 05</div>
+        <div class="box">
+            <div class="math-block">$$ \text{MÚLTIPLOS COMUNS (SEM 0): } \{\mathbf{60}, 120, \dots\} $$</div>
+            <div class="res-box"><span class="txt-comum">MMC(12, 15) = 60</span></div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">EXERCÍCIO 31</div>
+        <div class="box">
+            <div class="txt-comum">ESCREVA OS MÚLTIPLOS E ENCONTRE O MMC DE 2 E 5.</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">RESOLUÇÃO 31</div>
+        <div class="box">
+            <div class="math-block">$$ M(2) = \{0, 2, 4, 6, 8, \mathbf{10}, \dots\} \quad M(5) = \{0, \mathbf{10}, 15, \dots\} $$</div>
+            <div class="res-box"><span class="txt-comum">MMC(2, 5) = 10</span></div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">EXERCÍCIO 32</div>
+        <div class="box">
+            <div class="txt-comum">ESCREVA OS MÚLTIPLOS E ENCONTRE O MMC DE 3 E 4.</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">RESOLUÇÃO 32</div>
+        <div class="box">
+            <div class="math-block">$$ M(3) = \{0, 3, 6, 9, \mathbf{12}, \dots\} \quad M(4) = \{0, 4, 8, \mathbf{12}, \dots\} $$</div>
+            <div class="res-box"><span class="txt-comum">MMC(3, 4) = 12</span></div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">EXERCÍCIO 33</div>
+        <div class="box">
+            <div class="txt-comum">DETERMINE O MMC(4, 8).</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">RESOLUÇÃO 33</div>
+        <div class="box">
+            <div class="math-block">$$ M(4) = \{0, 4, \mathbf{8}, 12, \dots\} \quad M(8) = \{0, \mathbf{8}, 16, \dots\} $$</div>
+            <div class="res-box"><span class="txt-comum">MMC(4, 8) = 8</span></div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">EXERCÍCIO 34</div>
+        <div class="box">
+            <div class="txt-comum">DETERMINE O MMC(5, 10).</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">RESOLUÇÃO 34</div>
+        <div class="box">
+            <div class="math-block">$$ M(5) = \{0, 5, \mathbf{10}, 15, \dots\} \quad M(10) = \{0, \mathbf{10}, 20, \dots\} $$</div>
+            <div class="res-box"><span class="txt-comum">MMC(5, 10) = 10</span></div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">EXERCÍCIO 35</div>
+        <div class="box">
+            <div class="txt-comum">DETERMINE O MMC(6, 8).</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">RESOLUÇÃO 35</div>
+        <div class="box">
+            <div class="math-block">$$ M(6) = \{0, 6, 12, 18, \mathbf{24}, \dots\} \quad M(8) = \{0, 8, 16, \mathbf{24}, \dots\} $$</div>
+            <div class="res-box"><span class="txt-comum">MMC(6, 8) = 24</span></div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">EXERCÍCIO 36</div>
+        <div class="box">
+            <div class="txt-comum">QUAIS SÃO OS 3 PRIMEIROS MÚLTIPLOS COMUNS DE 2 E 3? QUAL É O MMC?</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">RESOLUÇÃO 36</div>
+        <div class="box">
+            <div class="math-block">$$ M(2) \cap M(3) \text{ (SEM 0)} = \{\mathbf{6}, 12, 18, \dots\} $$</div>
+            <div class="res-box"><span class="txt-comum">MÚLTIPLOS: \{6, 12, 18\} | MMC = 6</span></div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">EXERCÍCIO 37</div>
+        <div class="box">
+            <div class="txt-comum">CALCULE O MMC(10, 15).</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">RESOLUÇÃO 37</div>
+        <div class="box">
+            <div class="math-block">$$ M(10) = \{0, 10, 20, \mathbf{30}, \dots\} \quad M(15) = \{0, 15, \mathbf{30}, \dots\} $$</div>
+            <div class="res-box"><span class="txt-comum">MMC(10, 15) = 30</span></div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">EXERCÍCIO 38</div>
+        <div class="box">
+            <div class="txt-comum">CALCULE O MMC(9, 12).</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">RESOLUÇÃO 38</div>
+        <div class="box">
+            <div class="math-block">$$ M(9) = \{0, 9, 18, 27, \mathbf{36}, \dots\} \quad M(12) = \{0, 12, 24, \mathbf{36}, \dots\} $$</div>
+            <div class="res-box"><span class="txt-comum">MMC(9, 12) = 36</span></div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">EXERCÍCIO 39</div>
+        <div class="box">
+            <div class="txt-comum">CALCULE O MMC(4, 5).</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">RESOLUÇÃO 39</div>
+        <div class="box">
+            <div class="math-block">$$ M(4) = \{0, 4, 8, 12, 16, \mathbf{20}, \dots\} \quad M(5) = \{0, 5, 10, 15, \mathbf{20}, \dots\} $$</div>
+            <div class="res-box"><span class="txt-comum">MMC(4, 5) = 20</span></div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="txt-titulo">EXERCÍCIO 40</div>
+        <div class="box">
+            <div class="txt-comum">CALCULE O MMC(8, 12).</div>
+        </div>
+    </div>
+    <div class="slide">
+        <div class="txt-titulo">RESOLUÇÃO 40</div>
+        <div class="box">
+            <div class="math-block">$$ M(8) = \{0, 8, 16, \mathbf{24}, 32, \dots\} \quad M(12) = \{0, 12, \mathbf{24}, 36, \dots\} $$</div>
+            <div class="res-box"><span class="txt-comum">MMC(8, 12) = 24</span></div>
+        </div>
+    </div>
+
+
+    <div class="slide">
+        <div class="txt-titulo" style="font-size: 55px !important;">FIM DA APRESENTAÇÃO!</div>
+        <div class="box">
+            <div class="txt-titulo">MÚLTIPLOS E DIVISORES</div>
+            <div class="txt-comum">CONTEÚDO CONCLUÍDO COM SUCESSO.</div>
+        </div>
+        <div class="txt-comum" style="margin-top: 20px;">PARABÉNS PELO TRABALHO!</div>
+    </div>
+
+    <div class="nav-info">SETAS, CLIQUE OU TOQUE</div>
+</div>
+
+<script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+
+    function showSlide(index) {
+        slides.forEach(s => s.classList.remove('active'));
+        slides[index].classList.add('active');
+        
+        // Dispara o motor gráfico do MathJax cirurgicamente no slide atual
+        if (window.MathJax && typeof MathJax.typesetPromise === 'function') {
+            MathJax.typesetPromise([slides[index]]).catch((err) => console.log(err.message));
+        }
+    }
+
+    // 1. NAVEGAÇÃO POR TECLADO (Setas e Espaço)
+    document.addEventListener('keydown', (e) => {
+        if (e.code === 'ArrowRight' || e.code === 'Space') {
+            e.preventDefault();
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        } else if (e.code === 'ArrowLeft') {
+            e.preventDefault();
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            showSlide(currentSlide);
+        }
+    });
+
+    // 2. NAVEGAÇÃO POR CLIQUE / TOQUE DIRETO (Zonas da tela)
+    document.addEventListener('click', (e) => {
+        const screenWidth = window.innerWidth;
+        const clickX = e.clientX;
+
+        // Se clicar nos primeiros 30% esquerdos da tela, volta. Caso contrário, avança.
+        if (clickX < screenWidth * 0.3) {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+        } else {
+            currentSlide = (currentSlide + 1) % slides.length;
+        }
+        showSlide(currentSlide);
+    });
+
+    // 3. NAVEGAÇÃO POR GESTO (Arrastar/Swipe no celular)
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    document.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    document.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        handleSwipe();
+    }, { passive: true });
+
+    function handleSwipe() {
+        const swipeThreshold = 50;
+        
+        if (touchEndX < touchStartX - swipeThreshold) {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        } else if (touchEndX > touchStartX + swipeThreshold) {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            showSlide(currentSlide);
+        }
+    }
+</script>
+
+</body>
+</html>
